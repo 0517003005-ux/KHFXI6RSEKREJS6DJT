@@ -1,0 +1,190 @@
+# The block a computer is made from. Players right-click it to work.
+computer-block: SMITHING_TABLE
+# Time zone for the daily limit reset (WIB = Asia/Jakarta)
+timezone: Asia/Jakarta
+
+# Pay for a correct answer (needs Vault and an economy plugin such as EssentialsX)
+pay:
+  email: 20
+  program: 35
+  spreadsheet: 25
+# Answers faster than this many seconds get no pay, so nobody can click through
+min-answer-seconds: 3
+# Paid tasks per player per day. After that they can keep practising for no pay.
+daily-paid-task-limit: 40
+
+# Add your own emails. Up to 4 options. "correct" is the number of the right option, starting at 0.
+emails:
+  - from: "Hana (HR)"
+    subject: "Day off request"
+    body: "Hi, could I take this Friday off? I have a family event."
+    options:
+      - "Hi Hana, that's approved. Enjoy the event!"
+      - "No. We are too busy."
+      - "Ask me again next year."
+      - "Who is this?"
+    correct: 0
+  - from: "Mr. Lim (Customer)"
+    subject: "Damaged order"
+    body: "My order arrived damaged and I am not happy about it."
+    options:
+      - "I'm very sorry about that. I'll send a replacement right away."
+      - "That is not our problem."
+      - "You probably broke it yourself."
+      - "Please stop emailing us."
+    correct: 0
+  - from: "Arif (Manager)"
+    subject: "Meeting time"
+    body: "Can we move tomorrow's 9am meeting to 11am?"
+    options:
+      - "Yes, 11am works for me. See you then."
+      - "I don't do meetings."
+      - "Maybe."
+      - "What meeting?"
+    correct: 0
+  - from: "Dewi (Accounts)"
+    subject: "Invoice 204 looks wrong"
+    body: "The total on invoice 204 doesn't match the order. Can you check it?"
+    options:
+      - "Thanks for flagging this. I'll check it and reply by the end of the day."
+      - "The invoice is always right."
+      - "Please ask someone else."
+      - "I'll look at it next month."
+    correct: 0
+  - from: "Budi (New starter)"
+    subject: "First day"
+    body: "Hi, I start on Monday. Where should I go when I arrive?"
+    options:
+      - "Welcome! Come to reception at 9am and we'll show you around."
+      - "Find it yourself."
+      - "We don't have a Monday."
+      - "Don't come."
+    correct: 0
+  - from: "support@acc0unt-help.example"
+    subject: "Urgent: verify your account"
+    body: "Please reply with your password so we can fix your account right now."
+    options:
+      - "I won't share my password. I'll contact IT through the official channel."
+      - "Sure, my password is 12345."
+      - "Here is my bank card number too."
+      - "Who are you? Send me your password first."
+    correct: 0
+  - from: "Sari (Customer)"
+    subject: "Where is my package?"
+    body: "I ordered a week ago and nothing has arrived yet."
+    options:
+      - "Sorry for the delay. I'm checking its status and will update you today."
+      - "It will come when it comes."
+      - "Did you order it?"
+      - "No idea."
+    correct: 0
+  - from: "Rudi (Teammate)"
+    subject: "Thank you"
+    body: "Thanks for helping me with the report yesterday!"
+    options:
+      - "You're welcome! Happy to help."
+      - "Don't talk to me."
+      - "It was a bad report."
+      - "You owe me money."
+    correct: 0
+
+# Programs with a bug. Up to 4 options. "correct" is the number of the right option, starting at 0.
+programs:
+  - title: "Counter"
+    language: "Python"
+    code:
+      - "for i in range(5)"
+      - "    print(i)"
+    question: "Why does this fail?"
+    options:
+      - "There is no colon after range(5)."
+      - "print should be capitalised."
+      - "The indentation is wrong."
+      - "range is spelled wrong."
+    correct: 0
+  - title: "Check age"
+    language: "Python"
+    code:
+      - "x = 5"
+      - "if x = 5:"
+      - "    print('five')"
+    question: "What is the bug?"
+    options:
+      - "Comparing needs == instead of =."
+      - "x should be a string."
+      - "print needs two quotes."
+      - "if must be capitalised."
+    correct: 0
+  - title: "Add up the items"
+    language: "JavaScript"
+    code:
+      - "let items = [1, 2, 3];"
+      - "let total = 0;"
+      - "for (let i = 0; i <= items.length; i++) {"
+      - "  total += items[i];"
+      - "}"
+    question: "The total comes out as NaN. Why?"
+    options:
+      - "The loop runs one step too far. Use < instead of <=."
+      - "total should start at 1."
+      - "items needs a semicolon."
+      - "let should be var."
+    correct: 0
+  - title: "Name length"
+    language: "Java"
+    code:
+      - "String name = null;"
+      - "System.out.println(name.length());"
+    question: "This crashes with a NullPointerException. Why?"
+    options:
+      - "name is null, so it must be checked before calling length()."
+      - "length() does not exist."
+      - "println needs a capital P."
+      - "String must be lowercase."
+    correct: 0
+  - title: "Show the total"
+    language: "Python"
+    code:
+      - "total = 5"
+      - "print('Total: ' + total)"
+    question: "This raises a TypeError. What is the fix?"
+    options:
+      - "Convert the number first: str(total)."
+      - "Remove the quotes."
+      - "Change print to echo."
+      - "Add a semicolon."
+    correct: 0
+  - title: "Welcome text"
+    language: "HTML"
+    code:
+      - "<p>Welcome to our shop</div>"
+    question: "What is wrong here?"
+    options:
+      - "The closing tag should be </p>."
+      - "There should be no text."
+      - "p should be uppercase."
+      - "The tag needs a semicolon."
+    correct: 0
+  - title: "Find Bob"
+    language: "SQL"
+    code:
+      - "SELECT * FROM users WHERE name = Bob;"
+    question: "The query fails. Why?"
+    options:
+      - "Bob needs quotes: 'Bob'."
+      - "SELECT should be lowercase."
+      - "FROM should come first."
+      - "The star is not allowed."
+    correct: 0
+  - title: "Greeting"
+    language: "Python"
+    code:
+      - "def greet(name):"
+      - "print('Hello ' + name)"
+    question: "This raises an IndentationError. Why?"
+    options:
+      - "The function body needs to be indented."
+      - "def should be capitalised."
+      - "name must be a number."
+      - "print needs a colon."
+    correct: 0
